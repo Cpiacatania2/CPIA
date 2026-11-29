@@ -13,6 +13,7 @@ import { CategoryWheel } from "./CategoryWheel";
 import { HomeSidePhotos } from "./HomeSidePhotos";
 import { HymnPlayer } from "./HymnPlayer";
 import { Picto } from "./Pictos";
+import { PresentationSection } from "./PresentationSection";
 
 const NEED_HREF: Record<NeedId, string> = {
   docs: "/guida/info-utili",
@@ -123,6 +124,8 @@ export function GuidaHome() {
           </span>
           <span aria-hidden className="shrink-0 rounded-lg bg-lime-300 px-4 py-2 text-lg font-extrabold text-green-950">→</span>
         </Link>
+
+        <PresentationSection copy={copy.presentation} />
 
         <section id="scuola" aria-labelledby="scuola-h" className="mt-6 scroll-mt-4 rounded-2xl border-2 border-green-700 bg-green-950 tile-card p-4 text-green-50 sm:p-6">
           <h2 id="scuola-h" className="flex items-center gap-3 font-display text-2xl font-extrabold text-white sm:text-3xl">
