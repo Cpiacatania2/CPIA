@@ -44,3 +44,6 @@ scripts/map-id-to-slug.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# código de acceso de demostración
+codice-accesso.local.txt

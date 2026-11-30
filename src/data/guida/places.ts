@@ -10,7 +10,10 @@ export type GuidaPlace = {
   id: string;
   name: string;
   category: GuidaCategory;
-  town: "Catania" | "Giarre" | "Paternò" | "Etna";
+  town: string;
+  /** Solo en lugares cargados por las personas. */
+  photo?: string;
+  userAdded?: boolean;
   lat: number;
   lng: number;
   /** Ejemplo de prueba: coordenadas aproximadas, texto a revisar con los estudiantes. */

@@ -3,15 +3,16 @@
  * Horarios, precios y disponibilidad hay que confirmarlos con cada centro.
  * Coordenadas de OpenStreetMap a partir de la dirección; la del PalaArcidiacono es la del CUS (aproximada).
  */
-export type VenueSport = "calcio" | "pallavolo" | "padel";
+export type VenueSport = "calcio" | "pallavolo" | "padel" | "altro";
 
 export const VENUE_SPORTS: { id: VenueSport; emoji: string }[] = [
   { id: "calcio", emoji: "⚽" },
   { id: "pallavolo", emoji: "🏐" },
   { id: "padel", emoji: "🎾" },
+  { id: "altro", emoji: "🏅" },
 ];
 
-export type Venue = { id: string; name: string; sport: VenueSport; address: string; lat: number; lng: number };
+export type Venue = { id: string; name: string; sport: VenueSport; address: string; lat: number; lng: number; photo?: string; userAdded?: boolean };
 
 export const VENUES: Venue[] = [
   { id: "sportitalia", name: "Centro Sportivo Sportitalia", sport: "calcio", address: "Via Valdisavoia 7, Catania", lat: 37.518, lng: 15.07246 },

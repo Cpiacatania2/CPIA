@@ -12,11 +12,15 @@ import { approvedPlaces, type GuidaCategory, type GuidaPlace } from "@/data/guid
 import { VENUES, VENUE_SPORTS, type VenueSport } from "@/data/guida/venues";
 import { GUIDA_COPY, SPEECH_LANG } from "@/lib/guida/copy";
 import { EXTRAS_COPY, GUIDA_ROUTES } from "@/lib/guida/extras";
+import { inArea, isCatania, useArea } from "@/lib/guida/area";
+import { AREA_COPY } from "@/lib/guida/area-copy";
+import { toPlace, toVenue, useUserPlaces } from "@/lib/guida/user-places";
 import { HOME_COPY } from "@/lib/guida/home-copy";
 import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { withBasePath } from "@/lib/routing/base-path";
 
 import { A11yButtons } from "./A11yButtons";
+import { AreaPicker } from "./AreaPicker";
 import { GuidaGallery } from "./GuidaGallery";
 import { HymnPlayer } from "./HymnPlayer";
 import { Picto } from "./Pictos";
@@ -34,7 +38,20 @@ type Tab = "simple" | "mine" | "info";
 export function GuidaExplorer() {
   const { locale } = useLocale();
   const copy = GUIDA_COPY[locale];
-  const places = useMemo(() => approvedPlaces(), []);
+  const [area, setArea] = useArea();
+  const userPlaces = useUserPlaces();
+  const areaCopy = AREA_COPY[locale];
+  const inCatania = isCatania(area);
+  // De la zona elegida: los lugares de la guía y los que cargó la persona. Los deportivos cargados van como centros.
+  const places = useMemo(
+    () => [...approvedPlaces(), ...userPlaces.items.filter((p) => p.category !== "sport").map(toPlace)].filter((p) => inArea(area, p)),
+    [area, userPlaces.items],
+  );
+  const areaVenues = useMemo(
+    () => [...VENUES, ...userPlaces.items.filter((p) => p.category === "sport").map(toVenue)].filter((v) => inArea(area, v)),
+    [area, userPlaces.items],
+  );
+  const userPhotos = userPlaces.items.filter((p) => p.photo && inArea(area, p));
 
   const [filter, setFilter] = useState<GuidaCategory | "all">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -65,8 +82,8 @@ export function GuidaExplorer() {
     [places, filter, route, sportKind],
   );
   const venues = useMemo(
-    () => (filter === "sport" ? VENUES.filter((v) => sportKind === "all" || v.sport === sportKind) : []),
-    [filter, sportKind],
+    () => (filter === "sport" ? areaVenues.filter((v) => sportKind === "all" || v.sport === sportKind) : []),
+    [filter, sportKind, areaVenues],
   );
   const selected = places.find((p) => p.id === selectedId) ?? null;
 
@@ -145,6 +162,16 @@ export function GuidaExplorer() {
       cancelled = true;
     };
   }, [mapReady, visible, selectedId, copy, route, venues, router]);
+
+  // Al cambiar de ciudad se mueve el mapa y se limpia lo elegido.
+  useEffect(() => {
+    if (!mapReady) return;
+    setSelectedId(null);
+    setRouteId(null);
+    setSportKind("all");
+    if (isCatania(area)) mapRef.current?.setView([37.68, 15.05], 10);
+    else mapRef.current?.setView([area.lat, area.lng], 12);
+  }, [area, mapReady]);
 
   // Centra el mapa en la ficha elegida.
   useEffect(() => {
@@ -250,6 +277,7 @@ export function GuidaExplorer() {
       </header>
       <div aria-hidden className="azulejo-strip mt-3" />
       <HymnPlayer copy={extras.hymn} />
+      <AreaPicker area={area} onChange={setArea} />
 
       <Link
         href="/guida/frasi"
@@ -284,8 +312,8 @@ export function GuidaExplorer() {
           ))}
         </div>
 
-        <h2 className="text-xs font-extrabold uppercase tracking-wide text-green-950">{extras.routes}</h2>
-        <div className="grid auto-cols-fr grid-flow-col gap-2" role="group" aria-label={extras.routes}>
+        <h2 className={`text-xs font-extrabold uppercase tracking-wide text-green-950 ${inCatania ? "" : "hidden"}`}>{extras.routes}</h2>
+        <div className={`auto-cols-fr grid-flow-col gap-2 ${inCatania ? "grid" : "hidden"}`} role="group" aria-label={extras.routes}>
           <button type="button" className={seg(routeId === null)} aria-pressed={routeId === null} onClick={() => setRouteId(null)}>
             {extras.allRoutes}
           </button>
@@ -322,7 +350,7 @@ export function GuidaExplorer() {
           aria-live="polite"
         >
           {filter === "sport" && !selected ? (
-            <SportVenues kind={sportKind} onKind={setSportKind} venues={venues} />
+            <SportVenues kind={sportKind} onKind={setSportKind} venues={venues} hasOther={areaVenues.some((v) => v.sport === "altro")} />
           ) : selected ? (
             <>
               <button
@@ -336,6 +364,13 @@ export function GuidaExplorer() {
                 {copy.categories[selected.category]} · {selected.town}
               </p>
               <h2 className="font-display text-xl font-extrabold leading-tight text-white">{selected.name}</h2>
+              {selected.userAdded ? (
+                <p className="mt-2 inline-block rounded-md bg-amber-200 px-2 py-1 text-xs font-semibold text-amber-950 sm:text-sm">{areaCopy.review}</p>
+              ) : null}
+              {selected.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={selected.photo} alt="" className="mt-3 max-h-56 w-full rounded-lg object-cover" />
+              ) : null}
               {selected.isExample ? (
                 <p className="mt-2 inline-block rounded-md bg-amber-200 px-2 py-1 text-xs font-semibold text-amber-950 sm:text-sm">
                   {copy.example}
@@ -392,6 +427,16 @@ export function GuidaExplorer() {
             <>
               <p className="text-sm font-bold text-lime-300">{copy.pickPlace}</p>
               <p className="mt-1 text-sm text-green-200">{copy.places(visible.length)}</p>
+              {visible.length === 0 ? (
+                <div className="mt-3 rounded-lg border-2 border-dashed border-lime-300/70 p-3" role="status">
+                  <p className="text-base font-bold">
+                    {areaCopy.empty} <span dir="auto">{area.name}</span>.
+                  </p>
+                  <Link href="/guida/aggiungi" className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-lime-300 px-4 text-sm font-extrabold text-green-950">
+                    + {areaCopy.addFirst}
+                  </Link>
+                </div>
+              ) : null}
               <ul className="mt-3 grid gap-2">
                 {visible.map((p) => (
                   <li key={p.id}>
@@ -416,7 +461,27 @@ export function GuidaExplorer() {
         </section>
       </div>
 
-      {filter === "all" || filter === "arte" ? (
+      {userPhotos.filter((p) => filter === "all" || p.category === filter).length > 0 ? (
+        <section className="mt-4 rounded-2xl border-2 border-green-700 bg-green-950 tile-card p-4 text-green-50">
+          <h2 className="font-display text-xl font-extrabold text-white">{areaCopy.userPhotos}</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {userPhotos
+              .filter((p) => filter === "all" || p.category === filter)
+              .map((p) => (
+                <li key={p.id}>
+                  <figure>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.photo} alt={p.name} className="aspect-square w-full rounded-lg object-cover" />
+                    <figcaption className="mt-1 text-xs font-semibold">
+                      {copy.categories[p.category]} · <span dir="auto">{p.name}</span> · {areaCopy.review}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ) : null}
+      {inCatania && (filter === "all" || filter === "arte") ? (
         <GuidaGallery
           copy={extras.gallery}
           photos={ARTE_PHOTOS}
@@ -425,7 +490,7 @@ export function GuidaExplorer() {
           hint={extras.artGallery.hint}
         />
       ) : null}
-      {filter === "all" || filter === "sport" ? (
+      {inCatania && (filter === "all" || filter === "sport") ? (
         <GuidaGallery
           copy={extras.gallery}
           photos={SPORT_PHOTOS}
@@ -434,7 +499,7 @@ export function GuidaExplorer() {
           hint={extras.sportGallery.hint}
         />
       ) : null}
-      {filter === "all" || filter === "benessere" ? (
+      {inCatania && (filter === "all" || filter === "benessere") ? (
         <GuidaGallery
           copy={extras.gallery}
           photos={BENESSERE_PHOTOS}

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { VENUES, VENUE_SPORTS } from "@/data/guida/venues";
 import { SPORT_COPY } from "@/lib/guida/sport-copy";
+import { toVenue, useUserPlaces } from "@/lib/guida/user-places";
 import { useLocale } from "@/lib/i18n/locale";
 
 import { A11yButtons } from "./A11yButtons";
@@ -37,7 +38,8 @@ export function SportView() {
   const { locale } = useLocale();
   const copy = SPORT_COPY[locale];
   const params = useSearchParams();
-  const venue = VENUES.find((v) => v.id === params.get("luogo")) ?? null;
+  const userPlaces = useUserPlaces();
+  const venue = [...VENUES, ...userPlaces.items.map(toVenue)].find((v) => v.id === params.get("luogo")) ?? null;
   const organize = VENUE_SPORTS.find((s) => s.id === params.get("organizza")) ?? null;
   const sport = VENUE_SPORTS.find((s) => s.id === (venue?.sport ?? organize?.id)) ?? null;
   const title = venue ? venue.name : organize ? `${copy.organizeTitle} ${copy.sports[organize.id]}` : null;
@@ -116,6 +118,11 @@ export function SportView() {
                 ➜ Google Maps
               </a>
             </p>
+          ) : null}
+
+          {venue?.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={venue.photo} alt="" className="mt-3 max-h-64 w-full rounded-lg object-cover" />
           ) : null}
 
           <form onSubmit={submit} className="mt-4 grid gap-3">
