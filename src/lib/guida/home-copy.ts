@@ -12,17 +12,6 @@ export const SCHOOL_URL = "https://www.cpiacatania2.edu.it";
 /** Ente di formazione che supporta il CPIA: dopo la licenza media si prosegue con SE.F.O.R. */
 export const SEFOR_URL = "https://sefor.org";
 
-/**
- * Equipos de la sección Sport. `url: null` = enlace de EJEMPLO (todavía no hay equipo real):
- * el botón muestra un aviso en lugar de abrir algo. Cuando tengan el enlace real, se completa acá.
- */
-export const SPORT_TEAMS: { id: "football" | "volley" | "basket" | "tennis"; emoji: string; url: string | null }[] = [
-  { id: "football", emoji: "⚽", url: null },
-  { id: "volley", emoji: "🏐", url: null },
-  { id: "basket", emoji: "🏀", url: null },
-  { id: "tennis", emoji: "🎾", url: null },
-];
-
 export type NeedId = "docs" | "phrases" | "sport" | "art" | "wellbeing" | "school";
 export const NEED_ORDER: Record<number, NeedId[]> = {
   0: ["school", "phrases", "docs", "sport", "wellbeing", "art"],
@@ -55,19 +44,6 @@ export type HomeCopy = {
     open: string;
     phrases: string;
     cards: Three<{ name: string; desc: string }>;
-  };
-  sport: {
-    title: string;
-    intro: string;
-    footballQ: string;
-    footballCta: string;
-    othersTitle: string;
-    join: string;
-    exampleBadge: string;
-    exampleMsg: string;
-    desc: Record<"football" | "volley" | "basket" | "tennis", { name: string; desc: string }>;
-    gallery: string;
-    form: Record<"title" | "name" | "contact" | "sport" | "submit" | "saved" | "listTitle" | "remove" | "note" | "missing", string>;
   };
 };
 
@@ -113,24 +89,6 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         { name: "Agenzia delle Entrate", desc: "Codice fiscale, tasse e documenti fiscali." },
       ],
     },
-    sport: {
-      title: "Sport",
-      intro: "Muoversi fa bene al corpo e aiuta a fare amicizia.",
-      footballQ: "Ti piace il calcio?",
-      footballCta: "Clicca qui e unisciti al team!",
-      othersTitle: "Altri sport",
-      join: "Unisciti",
-      exampleBadge: "Link di esempio",
-      exampleMsg: "Questo è un link di esempio: presto ci sarà il contatto della squadra.",
-      desc: {
-        football: { name: "Calcio", desc: "Una squadra aperta a tutti, ogni settimana." },
-        volley: { name: "Pallavolo", desc: "Si gioca in squadra, anche per principianti." },
-        basket: { name: "Basket", desc: "Palleggio, tiro e tanto divertimento." },
-        tennis: { name: "Tennis", desc: "Uno contro uno, oppure in doppio." },
-      },
-      gallery: "Guarda le foto e i luoghi sulla mappa",
-      form: { title: "Iscriviti a una squadra", name: "Nome", contact: "Telefono o email", sport: "Sport", submit: "Iscrivimi", saved: "Iscrizione salvata! Ti contatteranno presto.", listTitle: "Iscrizioni salvate su questo dispositivo", remove: "Elimina", note: "Prova dimostrativa: i dati restano solo su questo dispositivo.", missing: "Scrivi il tuo nome e un contatto." },
-    },
   },
   es: {
     welcome: "Bienvenidos a las laderas del Etna:",
@@ -172,24 +130,6 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         { name: "ASP de Catania", desc: "Salud: tarjeta sanitaria, médico de cabecera, vacunas." },
         { name: "Agenzia delle Entrate", desc: "Código fiscal, impuestos y documentos fiscales." },
       ],
-    },
-    sport: {
-      title: "Deporte",
-      intro: "Moverse hace bien al cuerpo y ayuda a hacer amigos.",
-      footballQ: "¿Te gusta el fútbol?",
-      footballCta: "¡Hacé clic acá y sumate al equipo!",
-      othersTitle: "Otros deportes",
-      join: "Sumate",
-      exampleBadge: "Enlace de ejemplo",
-      exampleMsg: "Este es un enlace de ejemplo: pronto estará el contacto del equipo.",
-      desc: {
-        football: { name: "Fútbol", desc: "Un equipo abierto a todos, cada semana." },
-        volley: { name: "Vóley", desc: "Se juega en equipo, también para principiantes." },
-        basket: { name: "Básquet", desc: "Pique, tiro y mucha diversión." },
-        tennis: { name: "Tenis", desc: "Uno contra uno, o en dobles." },
-      },
-      gallery: "Mirá las fotos y los lugares en el mapa",
-      form: { title: "Anotate en un equipo", name: "Nombre", contact: "Teléfono o email", sport: "Deporte", submit: "Anotarme", saved: "¡Inscripción guardada! Pronto te van a contactar.", listTitle: "Inscripciones guardadas en este dispositivo", remove: "Borrar", note: "Prueba demostrativa: los datos quedan solo en este dispositivo.", missing: "Escribí tu nombre y un contacto." },
     },
   },
   en: {
@@ -233,24 +173,6 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         { name: "Agenzia delle Entrate (tax office)", desc: "Tax code, taxes and tax documents." },
       ],
     },
-    sport: {
-      title: "Sport",
-      intro: "Moving is good for your body and helps you make friends.",
-      footballQ: "Do you like football?",
-      footballCta: "Click here and join the team!",
-      othersTitle: "Other sports",
-      join: "Join",
-      exampleBadge: "Example link",
-      exampleMsg: "This is an example link: the team contact will be added soon.",
-      desc: {
-        football: { name: "Football", desc: "A team open to everyone, every week." },
-        volley: { name: "Volleyball", desc: "A team game, beginners welcome." },
-        basket: { name: "Basketball", desc: "Dribbling, shooting and lots of fun." },
-        tennis: { name: "Tennis", desc: "One on one, or doubles." },
-      },
-      gallery: "See the photos and places on the map",
-      form: { title: "Sign up for a team", name: "Name", contact: "Phone or email", sport: "Sport", submit: "Sign me up", saved: "Sign-up saved! They will contact you soon.", listTitle: "Sign-ups saved on this device", remove: "Delete", note: "Demo only: the data stays on this device.", missing: "Write your name and a contact." },
-    },
   },
   fr: {
     welcome: "Bienvenue sur les pentes de l'Etna :",
@@ -292,24 +214,6 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         { name: "ASP de Catane (santé)", desc: "Santé : carte vitale, médecin traitant, vaccins." },
         { name: "Agenzia delle Entrate (impôts)", desc: "Code fiscal, impôts et documents fiscaux." },
       ],
-    },
-    sport: {
-      title: "Sport",
-      intro: "Bouger fait du bien au corps et aide à se faire des amis.",
-      footballQ: "Tu aimes le football ?",
-      footballCta: "Clique ici et rejoins l'équipe !",
-      othersTitle: "Autres sports",
-      join: "Rejoindre",
-      exampleBadge: "Lien d'exemple",
-      exampleMsg: "Ceci est un lien d'exemple : le contact de l'équipe sera bientôt ajouté.",
-      desc: {
-        football: { name: "Football", desc: "Une équipe ouverte à tous, chaque semaine." },
-        volley: { name: "Volley-ball", desc: "Un jeu d'équipe, débutants bienvenus." },
-        basket: { name: "Basket", desc: "Dribbles, tirs et beaucoup de plaisir." },
-        tennis: { name: "Tennis", desc: "Un contre un, ou en double." },
-      },
-      gallery: "Voir les photos et les lieux sur la carte",
-      form: { title: "Inscris-toi à une équipe", name: "Nom", contact: "Téléphone ou e-mail", sport: "Sport", submit: "M'inscrire", saved: "Inscription enregistrée ! On te contactera bientôt.", listTitle: "Inscriptions enregistrées sur cet appareil", remove: "Supprimer", note: "Simple démonstration : les données restent sur cet appareil.", missing: "Écris ton nom et un contact." },
     },
   },
   ar: {
@@ -353,24 +257,6 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         { name: "Agenzia delle Entrate (الضرائب)", desc: "الرقم الضريبي والضرائب والوثائق الضريبية." },
       ],
     },
-    sport: {
-      title: "الرياضة",
-      intro: "الحركة مفيدة للجسم وتساعد على تكوين صداقات.",
-      footballQ: "هل تحب كرة القدم؟",
-      footballCta: "اضغط هنا وانضم إلى الفريق!",
-      othersTitle: "رياضات أخرى",
-      join: "انضم",
-      exampleBadge: "رابط تجريبي",
-      exampleMsg: "هذا رابط تجريبي: سيُضاف قريبًا رابط التواصل مع الفريق.",
-      desc: {
-        football: { name: "كرة القدم", desc: "فريق مفتوح للجميع كل أسبوع." },
-        volley: { name: "الكرة الطائرة", desc: "لعبة جماعية، والمبتدئون مرحّب بهم." },
-        basket: { name: "كرة السلة", desc: "تمرير وتسديد ومتعة كبيرة." },
-        tennis: { name: "التنس", desc: "واحد ضد واحد أو زوجي." },
-      },
-      gallery: "شاهد الصور والأماكن على الخريطة",
-      form: { title: "سجّل في فريق", name: "الاسم", contact: "الهاتف أو البريد الإلكتروني", sport: "الرياضة", submit: "سجّلني", saved: "تم حفظ التسجيل! سيتصلون بك قريبًا.", listTitle: "التسجيلات المحفوظة على هذا الجهاز", remove: "حذف", note: "تجربة فقط: تبقى البيانات على هذا الجهاز.", missing: "اكتب اسمك ووسيلة اتصال." },
-    },
   },
   ro: {
     welcome: "Bun venit pe versanții Etnei:",
@@ -412,24 +298,6 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         { name: "ASP di Catania (sănătate)", desc: "Sănătate: card de sănătate, medic de familie, vaccinuri." },
         { name: "Agenzia delle Entrate (fisc)", desc: "Cod fiscal, taxe și documente fiscale." },
       ],
-    },
-    sport: {
-      title: "Sport",
-      intro: "Mișcarea face bine corpului și ajută să-ți faci prieteni.",
-      footballQ: "Îți place fotbalul?",
-      footballCta: "Apasă aici și alătură-te echipei!",
-      othersTitle: "Alte sporturi",
-      join: "Alătură-te",
-      exampleBadge: "Link de exemplu",
-      exampleMsg: "Acesta este un link de exemplu: contactul echipei va fi adăugat în curând.",
-      desc: {
-        football: { name: "Fotbal", desc: "O echipă deschisă tuturor, în fiecare săptămână." },
-        volley: { name: "Volei", desc: "Se joacă în echipă, începătorii sunt bineveniți." },
-        basket: { name: "Baschet", desc: "Dribling, aruncări și multă distracție." },
-        tennis: { name: "Tenis", desc: "Unul contra unul sau la dublu." },
-      },
-      gallery: "Vezi pozele și locurile pe hartă",
-      form: { title: "Înscrie-te într-o echipă", name: "Nume", contact: "Telefon sau e-mail", sport: "Sport", submit: "Înscrie-mă", saved: "Înscriere salvată! Te vor contacta curând.", listTitle: "Înscrieri salvate pe acest dispozitiv", remove: "Șterge", note: "Doar demonstrativ: datele rămân pe acest dispozitiv.", missing: "Scrie-ți numele și un contact." },
     },
   },
 };

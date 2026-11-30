@@ -4,10 +4,12 @@ import "leaflet/dist/leaflet.css";
 
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ARTE_PHOTOS, BENESSERE_PHOTOS, SPORT_PHOTOS } from "@/data/guida/benessere-gallery";
 import { approvedPlaces, type GuidaCategory, type GuidaPlace } from "@/data/guida/places";
+import { VENUES, VENUE_SPORTS, type VenueSport } from "@/data/guida/venues";
 import { GUIDA_COPY, SPEECH_LANG } from "@/lib/guida/copy";
 import { EXTRAS_COPY, GUIDA_ROUTES } from "@/lib/guida/extras";
 import { HOME_COPY } from "@/lib/guida/home-copy";
@@ -18,6 +20,7 @@ import { A11yButtons } from "./A11yButtons";
 import { GuidaGallery } from "./GuidaGallery";
 import { HymnPlayer } from "./HymnPlayer";
 import { Picto } from "./Pictos";
+import { SportVenues } from "./SportVenues";
 
 const CATEGORY_COLOR: Record<GuidaCategory, string> = {
   sport: "#15803d",
@@ -40,6 +43,8 @@ export function GuidaExplorer() {
   const speaking = speakingKey === "place";
   const [routeId, setRouteId] = useState<string | null>(null);
   const extras = EXTRAS_COPY[locale];
+  const router = useRouter();
+  const [sportKind, setSportKind] = useState<VenueSport | "all">("all");
 
   const mapEl = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLElement>(null);
@@ -52,9 +57,16 @@ export function GuidaExplorer() {
   const visible = useMemo(
     () =>
       places.filter(
-        (p) => (filter === "all" || p.category === filter) && (!route || route.placeIds.includes(p.id)),
+        (p) =>
+          (filter === "all" || p.category === filter) &&
+          (filter !== "sport" || sportKind === "all") &&
+          (!route || route.placeIds.includes(p.id)),
       ),
-    [places, filter, route],
+    [places, filter, route, sportKind],
+  );
+  const venues = useMemo(
+    () => (filter === "sport" ? VENUES.filter((v) => sportKind === "all" || v.sport === sportKind) : []),
+    [filter, sportKind],
   );
   const selected = places.find((p) => p.id === selectedId) ?? null;
 
@@ -103,6 +115,21 @@ export function GuidaExplorer() {
           .on("click", () => selectRef.current(p.id))
           .addTo(layer);
       }
+      for (const v of venues) {
+        const emoji = VENUE_SPORTS.find((x) => x.id === v.sport)?.emoji ?? "";
+        const icon = L.divIcon({
+          className: "",
+          iconSize: [34, 34],
+          iconAnchor: [17, 17],
+          html: `<div style="width:34px;height:34px;border-radius:9999px;background:#fff;border:3px solid ${CATEGORY_COLOR.sport};box-shadow:0 2px 6px rgba(0,0,0,.45);font:18px/28px system-ui;text-align:center">${emoji}</div>`,
+        });
+        L.marker([v.lat, v.lng], { icon, title: v.name, keyboard: true })
+          .on("click", () => router.push(`/guida/sport/?luogo=${v.id}`))
+          .addTo(layer);
+      }
+      if (venues.length > 0 && mapRef.current) {
+        mapRef.current.fitBounds(L.latLngBounds(venues.map((v) => [v.lat, v.lng] as [number, number])), { padding: [40, 40], maxZoom: 13 });
+      }
       if (route) {
         const pts = route.placeIds
           .map((id) => visible.find((p) => p.id === id))
@@ -117,7 +144,7 @@ export function GuidaExplorer() {
     return () => {
       cancelled = true;
     };
-  }, [mapReady, visible, selectedId, copy, route]);
+  }, [mapReady, visible, selectedId, copy, route, venues, router]);
 
   // Centra el mapa en la ficha elegida.
   useEffect(() => {
@@ -294,7 +321,9 @@ export function GuidaExplorer() {
           className="scroll-mt-4 rounded-2xl border-2 border-green-700 bg-green-950 tile-card p-5 text-green-50 sm:p-6 lg:max-h-[480px] lg:overflow-y-auto"
           aria-live="polite"
         >
-          {selected ? (
+          {filter === "sport" && !selected ? (
+            <SportVenues kind={sportKind} onKind={setSportKind} venues={venues} />
+          ) : selected ? (
             <>
               <button
                 type="button"

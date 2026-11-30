@@ -19,7 +19,7 @@ import { ReviewsSection } from "./ReviewsSection";
 const NEED_HREF: Record<NeedId, string> = {
   docs: "/guida/info-utili",
   phrases: "/guida/frasi",
-  sport: "/guida/sport",
+  sport: "/guida/mappa#sport",
   art: "/guida/mappa#arte",
   wellbeing: "/guida/mappa#benessere",
   school: "#scuola",

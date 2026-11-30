@@ -43,7 +43,7 @@ export function CategoryWheel() {
   const w = HOME_COPY[locale].wheel;
   const sectors = [
     { center: -90, label: w.info, href: "/guida/info-utili", fill: "#0f4c6e" },
-    { center: 30, label: w.sport, href: "/guida/sport", fill: "#15803d" },
+    { center: 30, label: w.sport, href: "/guida/mappa#sport", fill: "#15803d" },
     { center: 150, label: w.art, href: "/guida/mappa#arte", fill: "#c2410c" },
   ];
 
