@@ -14,6 +14,7 @@ import { HomeSidePhotos } from "./HomeSidePhotos";
 import { HymnPlayer } from "./HymnPlayer";
 import { Picto } from "./Pictos";
 import { PresentationSection } from "./PresentationSection";
+import { ReviewsSection } from "./ReviewsSection";
 
 const NEED_HREF: Record<NeedId, string> = {
   docs: "/guida/info-utili",
@@ -152,10 +153,13 @@ export function GuidaHome() {
             <HymnPlayer copy={extras.hymn} className="flex [&>button]:w-full [&>button]:justify-center" />
           </div>
           <div className="mt-5 rounded-xl border-2 border-lime-300/60 bg-green-900 p-4 sm:flex sm:items-center sm:gap-4">
-            <p className="flex-1 text-base leading-relaxed text-green-50 sm:text-lg">
-              <span aria-hidden className="me-1">🎓</span>
-              <strong className="text-lime-300">{copy.school.next.question}</strong> {copy.school.next.text}
-            </p>
+            <div className="flex-1 text-base leading-relaxed text-green-50 sm:text-lg">
+              <p>
+                <span aria-hidden className="me-1">🎓</span>
+                <strong className="text-lime-300">{copy.school.next.question}</strong> {copy.school.next.text}
+              </p>
+              <p className="mt-2">{copy.school.next.partner}</p>
+            </div>
             <a
               href={SEFOR_URL}
               target="_blank"
@@ -173,6 +177,8 @@ export function GuidaHome() {
         >
           🗺️ {copy.openMap} →
         </Link>
+
+        <ReviewsSection />
       </div>
       <HomeSidePhotos photos={["benessere/06", "benessere/21", "benessere/16"]} href="/guida/mappa#benessere" label={extras.gallery.title} />
     </div>

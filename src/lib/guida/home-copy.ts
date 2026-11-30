@@ -48,7 +48,7 @@ export type HomeCopy = {
   };
   presentation: { title: string; text: string; pdf: string };
   wheel: { title: string; info: string; sport: string; art: string };
-  school: { title: string; text: string; provisional: string; site: string; next: { question: string; text: string; cta: string } };
+  school: { title: string; text: string; provisional: string; site: string; next: { question: string; text: string; partner: string; cta: string } };
   info: {
     title: string;
     intro: string;
@@ -100,7 +100,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: "Il CPIA Catania 2 è la scuola pubblica per gli adulti della provincia di Catania: si impara l'italiano, si prende il diploma e si incontrano persone da tutto il mondo.",
       provisional: "Testo provvisorio: lo scriveranno i docenti.",
       site: "Sito della scuola",
-      next: { question: "E una volta conseguita la licenza media?", text: "Prosegui la tua formazione con SE.F.O.R.", cta: "Vai al sito di SE.F.O.R." },
+      next: { question: "E una volta conseguita la licenza media?", text: "Prosegui la tua formazione con SE.F.O.R.", partner: "Il nostro partner SE.F.O.R., ente accreditato dalla Regione Siciliana, collabora con imprese e stakeholder locali per offrire tirocini e corsi gratuiti (Repertorio delle Qualificazioni), rilasciando qualifiche e competenze spendibili nel mondo del lavoro.", cta: "Vai al sito di SE.F.O.R." },
     },
     info: {
       title: "Info utili",
@@ -160,7 +160,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: "El CPIA Catania 2 es la escuela pública para adultos de la provincia de Catania: se aprende italiano, se obtiene el diploma y se conoce gente de todo el mundo.",
       provisional: "Texto provisorio: lo escribirán los docentes.",
       site: "Sitio de la escuela",
-      next: { question: "¿Y una vez que obtengas la licenza media?", text: "Seguí tu formación con SE.F.O.R.", cta: "Ir al sitio de SE.F.O.R." },
+      next: { question: "¿Y una vez que obtengas la licenza media?", text: "Seguí tu formación con SE.F.O.R.", partner: "Nuestro socio SE.F.O.R., entidad acreditada por la Región Siciliana, colabora con empresas y actores locales para ofrecer pasantías y cursos gratuitos (Repertorio delle Qualificazioni), que otorgan certificaciones y competencias útiles en el mundo del trabajo.", cta: "Ir al sitio de SE.F.O.R." },
     },
     info: {
       title: "Info útil",
@@ -220,7 +220,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: "CPIA Catania 2 is the public school for adults in the province of Catania: you learn Italian, get your diploma and meet people from all over the world.",
       provisional: "Provisional text: the teachers will write it.",
       site: "School website",
-      next: { question: "And once you have your middle school diploma (licenza media)?", text: "Continue your training with SE.F.O.R.", cta: "Go to the SE.F.O.R. website" },
+      next: { question: "And once you have your middle school diploma (licenza media)?", text: "Continue your training with SE.F.O.R.", partner: "Our partner SE.F.O.R., a body accredited by the Sicilian Region, works with businesses and local stakeholders to offer internships and free courses (Repertorio delle Qualificazioni), awarding qualifications and skills that count in the world of work.", cta: "Go to the SE.F.O.R. website" },
     },
     info: {
       title: "Useful info",
@@ -280,7 +280,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: "Le CPIA Catania 2 est l'école publique pour adultes de la province de Catane : on apprend l'italien, on passe le diplôme et on rencontre des personnes du monde entier.",
       provisional: "Texte provisoire : les enseignants l'écriront.",
       site: "Site de l'école",
-      next: { question: "Et une fois la licenza media obtenue ?", text: "Poursuivez votre formation avec SE.F.O.R.", cta: "Aller sur le site de SE.F.O.R." },
+      next: { question: "Et une fois la licenza media obtenue ?", text: "Poursuivez votre formation avec SE.F.O.R.", partner: "Notre partenaire SE.F.O.R., organisme accrédité par la Région sicilienne, collabore avec des entreprises et des acteurs locaux pour proposer des stages et des formations gratuites (Repertorio delle Qualificazioni), qui délivrent des qualifications et des compétences utiles dans le monde du travail.", cta: "Aller sur le site de SE.F.O.R." },
     },
     info: {
       title: "Infos utiles",
@@ -340,7 +340,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: "CPIA Catania 2 هي المدرسة العامة للكبار في مقاطعة كاتانيا: نتعلم الإيطالية ونحصل على الشهادة ونلتقي بأشخاص من كل العالم.",
       provisional: "نص مؤقت: سيكتبه المعلمون.",
       site: "موقع المدرسة",
-      next: { question: "وبعد الحصول على شهادة الإعدادية (licenza media)؟", text: "تابع تكوينك مع SE.F.O.R.", cta: "اذهب إلى موقع SE.F.O.R." },
+      next: { question: "وبعد الحصول على شهادة الإعدادية (licenza media)؟", text: "تابع تكوينك مع SE.F.O.R.", partner: "شريكنا SE.F.O.R.، وهو مؤسسة معتمدة من إقليم صقلية، يتعاون مع الشركات والجهات المحلية لتقديم تدريبات ميدانية ودورات مجانية (Repertorio delle Qualificazioni)، تمنح مؤهلات وكفاءات مفيدة في سوق العمل.", cta: "اذهب إلى موقع SE.F.O.R." },
     },
     info: {
       title: "معلومات مفيدة",
@@ -400,7 +400,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       text: "CPIA Catania 2 este școala publică pentru adulți din provincia Catania: înveți italiana, iei diploma și cunoști oameni din toată lumea.",
       provisional: "Text provizoriu: îl vor scrie profesorii.",
       site: "Site-ul școlii",
-      next: { question: "Și după ce obții diploma de gimnaziu (licenza media)?", text: "Continuă-ți formarea cu SE.F.O.R.", cta: "Mergi la site-ul SE.F.O.R." },
+      next: { question: "Și după ce obții diploma de gimnaziu (licenza media)?", text: "Continuă-ți formarea cu SE.F.O.R.", partner: "Partenerul nostru SE.F.O.R., organism acreditat de Regiunea Siciliană, colaborează cu întreprinderi și actori locali pentru a oferi stagii și cursuri gratuite (Repertorio delle Qualificazioni), care acordă calificări și competențe utile pe piața muncii.", cta: "Mergi la site-ul SE.F.O.R." },
     },
     info: {
       title: "Info utile",
