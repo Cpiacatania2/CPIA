@@ -35,7 +35,7 @@ export type HomeCopy = {
     needs: Record<NeedId, string>;
     restart: string;
   };
-  presentation: { title: string; text: string; pdf: string };
+  presentation: { title: string; text: string };
   wheel: { title: string; info: string; sport: string; art: string };
   school: { title: string; text: string; provisional: string; site: string; next: { question: string; text: string; partner: string; cta: string } };
   info: {
@@ -69,7 +69,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       },
       restart: "Ricomincia",
     },
-    presentation: { title: "Il nostro progetto", text: "Guarda in un minuto e mezzo a cosa serve la guida e come si usa.", pdf: "Apri la presentazione (PDF)" },
+    presentation: { title: "Il nostro progetto", text: "Guarda in meno di due minuti a cosa serve la guida e come si usa." },
     wheel: { title: "Scegli una categoria", info: "Info utili", sport: "Sport e benessere", art: "Arte e natura" },
     school: {
       title: "Il nostro CPIA",
@@ -111,7 +111,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       },
       restart: "Empezar de nuevo",
     },
-    presentation: { title: "Nuestro proyecto", text: "Mirá en un minuto y medio para qué sirve la guía y cómo se usa. El video está en italiano.", pdf: "Abrir la presentación (PDF, en italiano)" },
+    presentation: { title: "Nuestro proyecto", text: "Mirá en menos de dos minutos para qué sirve la guía y cómo se usa. El video está en italiano." },
     wheel: { title: "Elegí una categoría", info: "Info útil", sport: "Deporte y bienestar", art: "Arte y naturaleza" },
     school: {
       title: "Nuestro CPIA",
@@ -153,7 +153,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       },
       restart: "Start again",
     },
-    presentation: { title: "Our project", text: "See in a minute and a half what the guide is for and how to use it. The video is in Italian.", pdf: "Open the presentation (PDF, in Italian)" },
+    presentation: { title: "Our project", text: "See in under two minutes what the guide is for and how to use it. The video is in Italian." },
     wheel: { title: "Choose a category", info: "Useful info", sport: "Sport and wellbeing", art: "Art and nature" },
     school: {
       title: "Our CPIA",
@@ -195,7 +195,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       },
       restart: "Recommencer",
     },
-    presentation: { title: "Notre projet", text: "Découvrez en une minute et demie à quoi sert le guide et comment l’utiliser. La vidéo est en italien.", pdf: "Ouvrir la présentation (PDF, en italien)" },
+    presentation: { title: "Notre projet", text: "Découvrez en moins de deux minutes à quoi sert le guide et comment l’utiliser. La vidéo est en italien." },
     wheel: { title: "Choisis une catégorie", info: "Infos utiles", sport: "Sport et bien-être", art: "Art et nature" },
     school: {
       title: "Notre CPIA",
@@ -237,7 +237,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       },
       restart: "ابدأ من جديد",
     },
-    presentation: { title: "مشروعنا", text: "شاهد في دقيقة ونصف فائدة الدليل وطريقة استخدامه. الفيديو باللغة الإيطالية.", pdf: "افتح العرض التقديمي (PDF بالإيطالية)" },
+    presentation: { title: "مشروعنا", text: "شاهد في أقل من دقيقتين فائدة الدليل وطريقة استخدامه. الفيديو باللغة الإيطالية." },
     wheel: { title: "اختر فئة", info: "معلومات مفيدة", sport: "الرياضة والعافية", art: "الفن والطبيعة" },
     school: {
       title: "مدرستنا CPIA",
@@ -279,7 +279,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       },
       restart: "De la început",
     },
-    presentation: { title: "Proiectul nostru", text: "Vezi într-un minut și jumătate la ce folosește ghidul și cum se folosește. Videoclipul este în italiană.", pdf: "Deschide prezentarea (PDF, în italiană)" },
+    presentation: { title: "Proiectul nostru", text: "Vezi în mai puțin de două minute la ce folosește ghidul și cum se folosește. Videoclipul este în italiană." },
     wheel: { title: "Alege o categorie", info: "Info utile", sport: "Sport și bunăstare", art: "Artă și natură" },
     school: {
       title: "CPIA-ul nostru",

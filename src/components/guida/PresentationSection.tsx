@@ -3,7 +3,7 @@ import { withBasePath } from "@/lib/routing/base-path";
 
 const DIR = "/guida/presentazione";
 
-/** Video del proyecto (vertical en celular, horizontal en pantallas anchas) y la presentación en PDF. */
+/** Video del proyecto (vertical en celular, horizontal en pantallas anchas). */
 export function PresentationSection({ copy }: { copy: HomeCopy["presentation"] }) {
   const videos = [
     { id: "verticale", className: "mx-auto aspect-[9/16] max-h-[75vh] max-w-full sm:hidden" },
@@ -28,14 +28,6 @@ export function PresentationSection({ copy }: { copy: HomeCopy["presentation"] }
           className={`mt-4 rounded-xl bg-black ${v.className}`}
         />
       ))}
-      <a
-        href={withBasePath(`${DIR}/presentazione.pdf`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-4 flex min-h-12 items-center justify-center rounded-lg bg-lime-300 px-4 text-center text-base font-extrabold text-green-950 hover:brightness-110"
-      >
-        📄 {copy.pdf} ↗
-      </a>
     </section>
   );
 }
