@@ -63,6 +63,8 @@ export function GuidaExplorer() {
   const router = useRouter();
   const [sportKind, setSportKind] = useState<VenueSport | "all">("all");
 
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(null);
+
   const mapEl = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLElement>(null);
   const selectRef = useRef<(id: string) => void>(() => {});
@@ -173,6 +175,35 @@ export function GuidaExplorer() {
     else mapRef.current?.setView([area.lat, area.lng], 12);
   }, [area, mapReady]);
 
+  // Marca "estás acá" y acerca el mapa. Va después del efecto de ciudad para ganarle el encuadre.
+  useEffect(() => {
+    if (!mapReady || !position) return;
+    let cancelled = false;
+    let remove = () => {};
+    (async () => {
+      const L = (await import("leaflet")).default;
+      const map = mapRef.current;
+      if (cancelled || !map) return;
+      const icon = L.divIcon({
+        className: "",
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        html: '<div style="width:26px;height:26px;border-radius:9999px;background:#2563eb;border:4px solid #fff;box-shadow:0 0 0 8px rgba(37,99,235,.35),0 2px 6px rgba(0,0,0,.45)"></div>',
+      });
+      // Por encima de los pines, para que no quede tapado.
+      const dot = L.marker([position.lat, position.lng], { icon, zIndexOffset: 1000, title: areaCopy.youAreHere })
+        .addTo(map)
+        .bindTooltip(areaCopy.youAreHere, { permanent: true, direction: "top", offset: [0, -16] });
+      remove = () => dot.remove();
+      map.setView([position.lat, position.lng], 13);
+      mapEl.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    })();
+    return () => {
+      cancelled = true;
+      remove();
+    };
+  }, [mapReady, position, areaCopy]);
+
   // Centra el mapa en la ficha elegida.
   useEffect(() => {
     if (selected && mapRef.current) mapRef.current.flyTo([selected.lat, selected.lng], 12);
@@ -277,7 +308,6 @@ export function GuidaExplorer() {
       </header>
       <div aria-hidden className="azulejo-strip mt-3" />
       <HymnPlayer copy={extras.hymn} />
-      <AreaPicker area={area} onChange={setArea} />
 
       <Link
         href="/guida/frasi"
@@ -335,10 +365,12 @@ export function GuidaExplorer() {
         </div>
       </section>
 
+      <AreaPicker area={area} onChange={setArea} onPosition={setPosition} />
+
       <div className="mt-3 grid gap-3 sm:gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div
           ref={mapEl}
-          className="h-[290px] w-full overflow-hidden rounded-2xl border-2 border-green-950/30 sm:h-[480px]"
+          className="isolate h-[290px] w-full overflow-hidden rounded-2xl border-2 border-green-950/30 sm:h-[480px]"
           role="application"
           aria-label={copy.title}
           dir="ltr"

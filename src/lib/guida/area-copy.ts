@@ -6,6 +6,8 @@ type AreaCopy = Record<
   | "search"
   | "myPosition"
   | "searching"
+  | "found"
+  | "youAreHere"
   | "notFound"
   | "noPosition"
   | "osm"
@@ -43,6 +45,8 @@ export const AREA_COPY: Record<Locale, AreaCopy> = {
     search: "Cerca",
     myPosition: "Usa la mia posizione",
     searching: "Sto cercando…",
+    found: "Posizione trovata: guarda il punto blu sulla mappa.",
+    youAreHere: "Sei qui",
     notFound: "Città non trovata.",
     noPosition: "Non posso leggere la tua posizione. Cerca la città per nome.",
     osm: "La ricerca usa OpenStreetMap.",
@@ -77,6 +81,8 @@ export const AREA_COPY: Record<Locale, AreaCopy> = {
     search: "Buscar",
     myPosition: "Usar mi ubicación",
     searching: "Buscando…",
+    found: "Ubicación encontrada: mirá el punto azul en el mapa.",
+    youAreHere: "Estás acá",
     notFound: "No encontré esa ciudad.",
     noPosition: "No puedo leer tu ubicación. Buscá la ciudad por nombre.",
     osm: "La búsqueda usa OpenStreetMap.",
@@ -111,6 +117,8 @@ export const AREA_COPY: Record<Locale, AreaCopy> = {
     search: "Search",
     myPosition: "Use my location",
     searching: "Searching…",
+    found: "Location found: look for the blue dot on the map.",
+    youAreHere: "You are here",
     notFound: "City not found.",
     noPosition: "I cannot read your location. Search the city by name.",
     osm: "Search uses OpenStreetMap.",
@@ -145,6 +153,8 @@ export const AREA_COPY: Record<Locale, AreaCopy> = {
     search: "Chercher",
     myPosition: "Utiliser ma position",
     searching: "Recherche…",
+    found: "Position trouvée : regardez le point bleu sur la carte.",
+    youAreHere: "Vous êtes ici",
     notFound: "Ville introuvable.",
     noPosition: "Impossible de lire votre position. Cherchez la ville par son nom.",
     osm: "La recherche utilise OpenStreetMap.",
@@ -179,6 +189,8 @@ export const AREA_COPY: Record<Locale, AreaCopy> = {
     search: "بحث",
     myPosition: "استخدم موقعي",
     searching: "جارٍ البحث…",
+    found: "تم تحديد موقعك: انظر إلى النقطة الزرقاء على الخريطة.",
+    youAreHere: "أنت هنا",
     notFound: "لم أجد هذه المدينة.",
     noPosition: "لا يمكنني قراءة موقعك. ابحث عن المدينة باسمها.",
     osm: "يستخدم البحث OpenStreetMap.",
@@ -213,6 +225,8 @@ export const AREA_COPY: Record<Locale, AreaCopy> = {
     search: "Caută",
     myPosition: "Folosește poziția mea",
     searching: "Se caută…",
+    found: "Poziție găsită: caută punctul albastru pe hartă.",
+    youAreHere: "Ești aici",
     notFound: "Nu am găsit orașul.",
     noPosition: "Nu pot citi poziția ta. Caută orașul după nume.",
     osm: "Căutarea folosește OpenStreetMap.",

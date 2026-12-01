@@ -10,6 +10,7 @@ import { withBasePath } from "@/lib/routing/base-path";
 
 import { A11yButtons } from "./A11yButtons";
 import { CategoryWheel } from "./CategoryWheel";
+import { HomeMapCard } from "./HomeMapCard";
 import { HomeSidePhotos } from "./HomeSidePhotos";
 import { HymnPlayer } from "./HymnPlayer";
 import { Picto } from "./Pictos";
@@ -106,8 +107,12 @@ export function GuidaHome() {
           <h2 id="categorie" className="font-display text-2xl font-extrabold text-heading">
             {copy.wheel.title}
           </h2>
-          <div className="mt-3">
-            <CategoryWheel />
+          {/* Columnas laterales iguales: la rueda queda al medio y el mapa a su lado. */}
+          <div className="mt-3 grid items-center gap-4 lg:grid-cols-[1fr_22rem_1fr]">
+            <div className="lg:col-start-2">
+              <CategoryWheel />
+            </div>
+            <HomeMapCard label={copy.openMap} />
           </div>
         </section>
 
@@ -170,13 +175,6 @@ export function GuidaHome() {
             </a>
           </div>
         </section>
-
-        <Link
-          href="/guida/mappa"
-          className="mt-6 flex min-h-12 items-center justify-center rounded-lg border-2 border-green-950 px-4 text-base font-extrabold text-heading hover:bg-green-950 hover:text-lime-300"
-        >
-          🗺️ {copy.openMap} →
-        </Link>
 
         <ReviewsSection />
       </div>
