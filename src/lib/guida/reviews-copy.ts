@@ -8,7 +8,7 @@ type ReviewsCopy = Record<
 export const REVIEWS_COPY: Record<Locale, ReviewsCopy> = {
   it: {
     title: "Recensioni",
-    intro: "Ti è piaciuta la guida? Lascia la tua opinione.",
+    intro: "Ti è piaciuta l’app? Lascia la tua opinione.",
     rating: "Il tuo voto",
     name: "Nome (facoltativo)",
     comment: "Il tuo commento",
@@ -23,7 +23,7 @@ export const REVIEWS_COPY: Record<Locale, ReviewsCopy> = {
   },
   es: {
     title: "Reseñas",
-    intro: "¿Te gustó la guía? Dejá tu opinión.",
+    intro: "¿Te gustó la app? Dejá tu opinión.",
     rating: "Tu puntaje",
     name: "Nombre (opcional)",
     comment: "Tu comentario",
@@ -38,7 +38,7 @@ export const REVIEWS_COPY: Record<Locale, ReviewsCopy> = {
   },
   en: {
     title: "Reviews",
-    intro: "Did you like the guide? Leave your opinion.",
+    intro: "Did you like the app? Leave your opinion.",
     rating: "Your rating",
     name: "Name (optional)",
     comment: "Your comment",
@@ -53,7 +53,7 @@ export const REVIEWS_COPY: Record<Locale, ReviewsCopy> = {
   },
   fr: {
     title: "Avis",
-    intro: "Le guide vous a plu ? Laissez votre avis.",
+    intro: "L’application vous a plu ? Laissez votre avis.",
     rating: "Votre note",
     name: "Prénom (facultatif)",
     comment: "Votre commentaire",
@@ -68,7 +68,7 @@ export const REVIEWS_COPY: Record<Locale, ReviewsCopy> = {
   },
   ar: {
     title: "الآراء",
-    intro: "هل أعجبك الدليل؟ اترك رأيك.",
+    intro: "هل أعجبك التطبيق؟ اترك رأيك.",
     rating: "تقييمك",
     name: "الاسم (اختياري)",
     comment: "تعليقك",
@@ -83,7 +83,7 @@ export const REVIEWS_COPY: Record<Locale, ReviewsCopy> = {
   },
   ro: {
     title: "Recenzii",
-    intro: "Ți-a plăcut ghidul? Lasă-ne părerea ta.",
+    intro: "Ți-a plăcut aplicația? Lasă-ți părerea.",
     rating: "Nota ta",
     name: "Nume (opțional)",
     comment: "Comentariul tău",

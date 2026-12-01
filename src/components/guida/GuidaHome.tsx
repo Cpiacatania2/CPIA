@@ -13,6 +13,7 @@ import { CategoryWheel } from "./CategoryWheel";
 import { HomeMapCard } from "./HomeMapCard";
 import { HomeSidePhotos } from "./HomeSidePhotos";
 import { HymnPlayer } from "./HymnPlayer";
+import { IntroAudioButton } from "./IntroAudioButton";
 import { Picto } from "./Pictos";
 import { PresentationSection } from "./PresentationSection";
 import { ReviewsSection } from "./ReviewsSection";
@@ -56,6 +57,7 @@ export function GuidaHome() {
           <h1 className="font-brand text-[1.45rem] font-extrabold leading-[1.1] text-[#0f4c6e] sm:text-4xl" lang="it">
             Tra Zagare <em className="font-semibold text-[#c2410c]">e</em> Merendine
           </h1>
+          <IntroAudioButton />
         </header>
         <div aria-hidden className="azulejo-strip mt-3" />
 
