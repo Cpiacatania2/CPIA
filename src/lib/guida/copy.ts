@@ -101,6 +101,34 @@ export const GUIDA_COPY: Record<Locale, GuidaCopy> = {
     places: (n) => `${n} ${n === 1 ? "loc" : "locuri"}`,
     nav: "Ghid",
   },
+  ru: {
+    title: "Среди цветов апельсина и перекусов",
+    subtitle: "Средиземноморское путешествие по местам, языкам и благополучию: Катания и Этна.",
+    all: "Все",
+    categories: { sport: "Спорт", arte: "Искусство", benessere: "Благополучие" },
+    tabs: { simple: "Простой итальянский", mine: "Мой язык", info: "Полезная информация" },
+    listen: "Слушать",
+    stop: "Стоп",
+    example: "Пример места: данные нужно проверить",
+    noAudio: "Звук недоступен на этом устройстве.",
+    pickPlace: "Нажми на точку на карте, чтобы прочитать карточку.",
+    places: (n) => `Мест: ${n}`,
+    nav: "Гид",
+  },
+  uk: {
+    title: "Серед цвіту апельсина й перекусів",
+    subtitle: "Середземноморська подорож місцями, мовами й добробутом: Катанія та Етна.",
+    all: "Усі",
+    categories: { sport: "Спорт", arte: "Мистецтво", benessere: "Добробут" },
+    tabs: { simple: "Проста італійська", mine: "Моя мова", info: "Корисна інформація" },
+    listen: "Слухати",
+    stop: "Стоп",
+    example: "Приклад місця: дані треба перевірити",
+    noAudio: "Звук недоступний на цьому пристрої.",
+    pickPlace: "Торкнися точки на карті, щоб прочитати картку.",
+    places: (n) => `Місць: ${n}`,
+    nav: "Гід",
+  },
 };
 
 export const SPEECH_LANG: Record<Locale, string> = {
@@ -110,4 +138,6 @@ export const SPEECH_LANG: Record<Locale, string> = {
   fr: "fr-FR",
   ar: "ar-SA",
   ro: "ro-RO",
+  ru: "ru-RU",
+  uk: "uk-UA",
 };

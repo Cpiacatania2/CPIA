@@ -12,7 +12,7 @@ import {
 
 import { UI, type UiCopy } from "./ui";
 
-export type Locale = "es" | "en" | "it" | "fr" | "ar" | "ro";
+export type Locale = "es" | "en" | "it" | "fr" | "ar" | "ro" | "ru" | "uk";
 
 export const LOCALES: { id: Locale; label: string; flag: string; name: string }[] = [
   { id: "es", label: "ES", flag: "🇦🇷", name: "Español" },
@@ -21,17 +21,19 @@ export const LOCALES: { id: Locale; label: string; flag: string; name: string }[
   { id: "fr", label: "FR", flag: "🇫🇷", name: "Français" },
   { id: "ar", label: "AR", flag: "🇸🇦", name: "العربية" },
   { id: "ro", label: "RO", flag: "🇷🇴", name: "Română" },
+  { id: "ru", label: "RU", flag: "🇷🇺", name: "Русский" },
+  { id: "uk", label: "UA", flag: "🇺🇦", name: "Українська" },
 ];
 
 const STORAGE_KEY = "mapajugar-locale";
-const HTML_LANG: Record<Locale, string> = { es: "es-AR", en: "en", it: "it", fr: "fr", ar: "ar", ro: "ro" };
+const HTML_LANG: Record<Locale, string> = { es: "es-AR", en: "en", it: "it", fr: "fr", ar: "ar", ro: "ro", ru: "ru", uk: "uk" };
 
 type Ctx = { locale: Locale; setLocale: (l: Locale) => void };
 
 const LocaleContext = createContext<Ctx>({ locale: "es", setLocale: () => {} });
 
 function isLocale(v: unknown): v is Locale {
-  return v === "es" || v === "en" || v === "it" || v === "fr" || v === "ar" || v === "ro";
+  return v === "es" || v === "en" || v === "it" || v === "fr" || v === "ar" || v === "ro" || v === "ru" || v === "uk";
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {

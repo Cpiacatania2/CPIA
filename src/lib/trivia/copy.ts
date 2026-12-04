@@ -241,11 +241,90 @@ export const TRIVIA_COPY_RO: TriviaCopy = {
   },
 };
 
-export const TRIVIA_COPY: Record<"es" | "en" | "it" | "fr" | "ar" | "ro", TriviaCopy> = {
+/** Plural ruso/ucraniano: 1, 2–4, 5+. */
+function ruPlural(n: number, one: string, few: string, many: string): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
+export const TRIVIA_COPY_RU: TriviaCopy = {
+  title: "Викторина по регионам",
+  subtitle: "Случайные вопросы о растениях, животных, еде, местах и истории.",
+  lobbyTitle: "Кто играет?",
+  lobbyHint: "От 1 до 4 игроков за одним экраном. В каждом ходе новый вопрос.",
+  playerCount: "Количество игроков",
+  playerLabel: (n) => `Игрок ${n}`,
+  playerPlaceholder: (n) => `Имя игрока ${n}`,
+  questionsPerPlayer: "Вопросов на игрока",
+  questionsOption: (n) => `${n} ${ruPlural(n, "вопрос", "вопроса", "вопросов")}`,
+  errorNames: "Напиши имя каждого игрока.",
+  errorDuplicates: "Имена должны быть разными.",
+  start: "Начать викторину!",
+  handoff: (name) => `Ход игрока ${name}!`,
+  turn: (n, total) => `Ход ${n} из ${total}`,
+  time: (s) => `Время: ${s} с`,
+  turnOf: (name) => `Ход игрока ${name}`,
+  correct: (s) => `Верно! +1 очко (${s} с)`,
+  wrong: "Почти! Правильный ответ:",
+  scores: "Очки",
+  points: (n) => `${n} ${ruPlural(n, "очко", "очка", "очков")}`,
+  tie: "Ничья! Победители",
+  winner: "Победитель!",
+  prize: (label) => `Приз: ${label}. Скачай свой сертификат с иллюстрацией.`,
+  download: (name) => `Скачать карточку: ${name}`,
+  playAgain: "Играть снова",
+  back: "Вернуться к карте",
+  certificate: {
+    headline: "Ты победил!",
+    points: (n) => `${n} ${ruPlural(n, "очко", "очка", "очков")} в Mapa Jugar`,
+    footer: "Исследуй мир с Mapa Jugar",
+  },
+};
+
+export const TRIVIA_COPY_UK: TriviaCopy = {
+  title: "Вікторина по регіонах",
+  subtitle: "Випадкові питання про рослини, тварин, їжу, місця та історію.",
+  lobbyTitle: "Хто грає?",
+  lobbyHint: "Від 1 до 4 гравців за одним екраном. У кожному ході нове питання.",
+  playerCount: "Кількість гравців",
+  playerLabel: (n) => `Гравець ${n}`,
+  playerPlaceholder: (n) => `Ім’я гравця ${n}`,
+  questionsPerPlayer: "Питань на гравця",
+  questionsOption: (n) => `${n} ${ruPlural(n, "питання", "питання", "питань")}`,
+  errorNames: "Напиши ім’я кожного гравця.",
+  errorDuplicates: "Імена мають бути різними.",
+  start: "Почати вікторину!",
+  handoff: (name) => `Хід гравця ${name}!`,
+  turn: (n, total) => `Хід ${n} з ${total}`,
+  time: (s) => `Час: ${s} с`,
+  turnOf: (name) => `Хід гравця ${name}`,
+  correct: (s) => `Правильно! +1 бал (${s} с)`,
+  wrong: "Майже! Правильна відповідь:",
+  scores: "Бали",
+  points: (n) => `${n} ${ruPlural(n, "бал", "бали", "балів")}`,
+  tie: "Нічия! Переможці",
+  winner: "Переможець!",
+  prize: (label) => `Приз: ${label}. Завантаж свій сертифікат з ілюстрацією.`,
+  download: (name) => `Завантажити картку: ${name}`,
+  playAgain: "Грати знову",
+  back: "Повернутися до карти",
+  certificate: {
+    headline: "Ти переміг!",
+    points: (n) => `${n} ${ruPlural(n, "бал", "бали", "балів")} у Mapa Jugar`,
+    footer: "Досліджуй світ з Mapa Jugar",
+  },
+};
+
+export const TRIVIA_COPY: Record<"es" | "en" | "it" | "fr" | "ar" | "ro" | "ru" | "uk", TriviaCopy> = {
   es: TRIVIA_COPY_ES,
   en: TRIVIA_COPY_EN,
   it: TRIVIA_COPY_IT,
   fr: TRIVIA_COPY_FR,
   ar: TRIVIA_COPY_AR,
   ro: TRIVIA_COPY_RO,
+  ru: TRIVIA_COPY_RU,
+  uk: TRIVIA_COPY_UK,
 };

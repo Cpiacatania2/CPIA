@@ -32,21 +32,20 @@
   --shadow-elevated: 0 8px 0 rgba(29, 78, 137, 0.22);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0d2347;
-    --background-warm: #12306a;
-    --foreground: #f8fafc;
-    --foreground-muted: #b9cbe6;
-    --heading-text: #f6c723;
-    --text-on-sun: #10294f;
-    --surface: rgba(18, 48, 106, 0.88);
-    --surface-elevated: #17407f;
-    --earth: #1b4a30;
-    --map-stroke: rgba(255, 255, 255, 0.35);
-    --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.25);
-    --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.35);
-  }
+/* Tema azul marino fijo en todos los dispositivos (antes solo con el modo oscuro del sistema). */
+:root {
+  --background: #0d2347;
+  --background-warm: #12306a;
+  --foreground: #f8fafc;
+  --foreground-muted: #b9cbe6;
+  --heading-text: #f6c723;
+  --text-on-sun: #10294f;
+  --surface: rgba(18, 48, 106, 0.88);
+  --surface-elevated: #17407f;
+  --earth: #1b4a30;
+  --map-stroke: rgba(255, 255, 255, 0.35);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.35);
 }
 
 /* Paleta "ceramica siciliana": los componentes usan green-* y lime-*, aquí pasan a cobalto y limón. */

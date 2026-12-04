@@ -34,6 +34,8 @@ const RO_RECORDINGS = ES_RECORDINGS;
 /** Grabaciones reales en italiano (`.m4a`): están las 17 frases. */
 const IT_RECORDINGS = ES_RECORDINGS;
 
+/** Ruso y ucraniano todavía no tienen grabaciones: usan la voz del dispositivo. */
+
 /** Ruta de la grabación real de una frase (n empieza en 1), o undefined si no hay. */
 export function recordingFor(groupId: string, n: number, lang: Locale): string | undefined {
   const id = `${groupId}-${n}`;
@@ -46,7 +48,7 @@ export function recordingFor(groupId: string, n: number, lang: Locale): string |
   return undefined;
 }
 
-/** ¿El dispositivo tiene una voz para este idioma? (el árabe y el rumano a veces faltan) */
+/** ¿El dispositivo tiene una voz para este idioma? (el árabe, el rumano y el ucraniano a veces faltan) */
 function hasVoice(lang: Locale): boolean {
   const base = SPEECH_LANG[lang].split("-")[0].toLowerCase();
   return window.speechSynthesis

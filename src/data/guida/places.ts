@@ -42,6 +42,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "C'est la place la plus célèbre de Catane. Au centre se trouve l'Éléphant en pierre de lave, le symbole de la ville. À côté, il y a la cathédrale Sainte-Agathe, la sainte patronne de Catane.",
       ar: "إنها أشهر ساحة في كاتانيا. في وسطها الفيل المصنوع من حجر الحمم، رمز المدينة. وبجانبها كاتدرائية القديسة أغاتا، شفيعة كاتانيا.",
       ro: "Este cea mai cunoscută piață din Catania. În mijloc se află Elefantul din piatră de lavă, simbolul orașului. Alături este Catedrala Sfânta Agata, sfânta ocrotitoare a Cataniei.",
+      ru: "Это самая известная площадь Катании. В центре стоит Слон из лавового камня — символ города. Рядом находится собор Святой Агаты, покровительницы Катании.",
+      uk: "Це найвідоміша площа Катанії. У центрі стоїть Слон із лавового каменю — символ міста. Поруч розташований собор Святої Агати, покровительки Катанії.",
     },
     practical: {
       it: "In pieno centro. Si arriva a piedi o con la metropolitana (fermata Giovanni XXIII o Stesicoro). Vicino c'è il mercato del pesce, la Pescheria.",
@@ -50,6 +52,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "En plein centre. On y va à pied ou en métro (arrêt Giovanni XXIII ou Stesicoro). Tout près, il y a le marché aux poissons, la Pescheria.",
       ar: "في قلب المدينة. يمكن الوصول سيرًا على الأقدام أو بالمترو (محطة Giovanni XXIII أو Stesicoro). بالقرب منها سوق السمك «بيسكيريا».",
       ro: "Chiar în centru. Se ajunge pe jos sau cu metroul (stația Giovanni XXIII sau Stesicoro). Aproape este piața de pește, Pescheria.",
+      ru: "В самом центре. Можно дойти пешком или доехать на метро (станция Giovanni XXIII или Stesicoro). Рядом рыбный рынок — Pescheria.",
+      uk: "У самому центрі. Можна дійти пішки або доїхати метро (станція Giovanni XXIII або Stesicoro). Поруч рибний ринок — Pescheria.",
     },
   },
   {
@@ -68,6 +72,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "C'est le grand jardin public de Catane. Il y a des arbres, des fleurs, des fontaines et des bancs. Les familles viennent ici pour se promener et se reposer à l'ombre.",
       ar: "إنها الحديقة العامة الكبيرة في كاتانيا. فيها أشجار وزهور ونوافير ومقاعد. تأتي العائلات إلى هنا للتنزه والاستراحة في الظل.",
       ro: "Este marea grădină publică a Cataniei. Sunt copaci, flori, fântâni și bănci. Familiile vin aici să se plimbe și să se odihnească la umbră.",
+      ru: "Это большой городской сад Катании. Здесь деревья, цветы, фонтаны и скамейки. Семьи приходят сюда погулять и отдохнуть в тени.",
+      uk: "Це великий міський сад Катанії. Тут дерева, квіти, фонтани й лавки. Родини приходять сюди погуляти й відпочити в затінку.",
     },
     practical: {
       it: "Su via Etnea, in centro. L'ingresso è gratis. È aperta tutti i giorni, di giorno.",
@@ -76,6 +82,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Sur la via Etnea, au centre. L'entrée est gratuite. Ouvert tous les jours, en journée.",
       ar: "في شارع إتنيا، وسط المدينة. الدخول مجاني. مفتوحة كل يوم خلال النهار.",
       ro: "Pe Via Etnea, în centru. Intrarea este gratuită. Este deschisă în fiecare zi, pe timpul zilei.",
+      ru: "На улице Via Etnea, в центре. Вход бесплатный. Открыт каждый день в дневное время.",
+      uk: "На вулиці Via Etnea, у центрі. Вхід безкоштовний. Відкрито щодня в денний час.",
     },
   },
   {
@@ -94,6 +102,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Le bord de mer est une longue route le long de la mer, entre des rochers noirs de lave. On peut marcher, courir ou faire du vélo. Le dimanche, beaucoup de gens font du sport ici.",
       ar: "الكورنيش طريق طويل على البحر بين صخور الحمم السوداء. يمكنك المشي أو الجري أو ركوب الدراجة. يوم الأحد يمارس كثير من الناس الرياضة هنا.",
       ro: "Faleza este un drum lung lângă mare, printre stânci negre de lavă. Poți merge pe jos, alerga sau pedala. Duminica, mulți oameni fac sport aici.",
+      ru: "Набережная — это длинная дорога у моря среди чёрных лавовых камней. Здесь можно гулять, бегать или кататься на велосипеде. По воскресеньям здесь занимаются спортом многие люди.",
+      uk: "Набережна — це довга дорога біля моря серед чорних лавових каменів. Тут можна гуляти, бігати або їздити на велосипеді. У неділю тут займається спортом багато людей.",
     },
     practical: {
       it: "Si arriva in autobus dal centro. Porta acqua e un cappello d'estate. Attenzione agli scogli: possono essere scivolosi.",
@@ -102,6 +112,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "On y arrive en bus depuis le centre. En été, prenez de l'eau et un chapeau. Attention aux rochers : ils peuvent être glissants.",
       ar: "يمكن الوصول بالحافلة من وسط المدينة. في الصيف خذ ماءً وقبعة. انتبه للصخور: قد تكون زلقة.",
       ro: "Se ajunge cu autobuzul din centru. Vara, ia apă și o pălărie. Atenție la stânci: pot fi alunecoase.",
+      ru: "Доедь на автобусе из центра. Летом возьми воду и шляпу. Осторожно на камнях: они могут быть скользкими.",
+      uk: "Доїдь автобусом із центру. Улітку візьми воду й капелюх. Обережно на каменях: вони можуть бути слизькими.",
     },
   },
   {
@@ -120,6 +132,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Le château est une grande tour en pierre de lave noire. Il se trouve en hauteur, au centre de Paternò. D'en haut, on voit la ville et le volcan Etna.",
       ar: "القلعة برج كبير من حجر الحمم البركانية السوداء. تقع في مكان مرتفع وسط باتيرنو. من القمة ترى المدينة وبركان إتنا.",
       ro: "Castelul este un turn mare din piatră neagră de lavă. Se află în vârf, în centrul orașului Paternò. De sus se văd orașul și vulcanul Etna.",
+      ru: "Замок — это большая башня из чёрного лавового камня. Он стоит на возвышении в центре Патерно. Сверху видно город и Этну.",
+      uk: "Замок — це велика вежа з чорного лавового каменю. Він стоїть на підвищенні в центрі Патерно. Згори видно місто й Етну.",
     },
     practical: {
       it: "Vicino alla piazza centrale. Si va a piedi. Meglio la mattina.",
@@ -128,6 +142,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Près de la place centrale. On y va à pied. C'est mieux le matin.",
       ar: "بالقرب من الساحة المركزية. يمكن الذهاب سيرًا على الأقدام. الأفضل في الصباح.",
       ro: "Lângă piața centrală. Se poate merge pe jos. Cel mai bine dimineața.",
+      ru: "Рядом с главной площадью. Можно дойти пешком. Лучше приходить утром.",
+      uk: "Поруч із головною площею. Можна дійти пішки. Краще приходити вранці.",
     },
   },
   {
@@ -146,6 +162,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Les Salinelle sont de petits volcans de boue. De l'eau, du gaz et de la boue froide sortent du sol. C'est un lieu spécial pour découvrir la nature.",
       ar: "السالينيلّي براكين طينية صغيرة. يخرج من الأرض ماء وغاز وطين بارد. إنه مكان مميز للتعرف على الطبيعة.",
       ro: "Salinelle sunt vulcani mici de noroi. Din pământ ies apă, gaze și noroi rece. Este un loc special pentru a cunoaște natura.",
+      ru: "Салинелле — это маленькие грязевые вулканы. Из земли выходят вода, газ и холодная грязь. Это особенное место, чтобы узнать больше о природе.",
+      uk: "Салінелле — це маленькі грязьові вулкани. Із землі виходять вода, газ і холодна грязь. Це особливе місце, щоб дізнатися більше про природу.",
     },
     practical: {
       it: "Fuori città. Serve l'auto o un accompagnatore. Non toccare il fango.",
@@ -154,6 +172,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Hors de la ville. Il faut une voiture ou un accompagnateur. Ne touchez pas la boue.",
       ar: "خارج المدينة. تحتاج إلى سيارة أو مرافق. لا تلمس الطين.",
       ro: "În afara orașului. Ai nevoie de mașină sau de un însoțitor. Nu atinge noroiul.",
+      ru: "За городом. Нужна машина или гид. Не трогай грязь.",
+      uk: "За містом. Потрібна машина або гід. Не торкайся грязі.",
     },
   },
   {
@@ -172,6 +192,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "C'est l'église principale de Giarre. Elle a une façade haute et claire. À l'intérieur, il y a des tableaux et des statues.",
       ar: "هذه هي الكنيسة الرئيسية في جاري. لها واجهة عالية وفاتحة. في الداخل لوحات وتماثيل.",
       ro: "Este biserica principală din Giarre. Are o fațadă înaltă și luminoasă. În interior sunt tablouri și statui.",
+      ru: "Это главная церковь Джарре. У неё высокий светлый фасад. Внутри есть картины и статуи.",
+      uk: "Це головна церква Джарре. Вона має високий світлий фасад. Усередині є картини й статуї.",
     },
     practical: {
       it: "In centro, vicino alla piazza. Si entra gratis. Rispetta gli orari della messa.",
@@ -180,6 +202,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Au centre, près de la place. L'entrée est gratuite. Respectez les horaires de la messe.",
       ar: "في الوسط، قرب الساحة. الدخول مجاني. احترم مواعيد القدّاس.",
       ro: "În centru, lângă piață. Intrarea este gratuită. Respectă programul slujbelor.",
+      ru: "В центре, рядом с площадью. Вход бесплатный. Уважай время службы.",
+      uk: "У центрі, поруч із площею. Вхід безкоштовний. Поважай час богослужіння.",
     },
   },
   {
@@ -198,6 +222,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Le bord de mer est une rue près de la mer. On peut marcher, courir ou faire du vélo. L'air est bon et il y a beaucoup de soleil.",
       ar: "الكورنيش شارع بجانب البحر. يمكنك المشي أو الجري أو ركوب الدراجة. الهواء جيد والشمس كثيرة.",
       ro: "Faleza este o stradă lângă mare. Poți merge pe jos, alerga sau pedala. Aerul e curat și este mult soare.",
+      ru: "Набережная — это дорога у самого моря. Здесь можно гулять, бегать или кататься на велосипеде. Воздух свежий, и много солнца.",
+      uk: "Набережна — це дорога біля самого моря. Тут можна гуляти, бігати або їздити на велосипеді. Повітря свіже, і багато сонця.",
     },
     practical: {
       it: "Si arriva in autobus da Giarre. Porta acqua e un cappello d'estate.",
@@ -206,6 +232,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "On y arrive en bus depuis Giarre. En été, prenez de l'eau et un chapeau.",
       ar: "يمكن الوصول بالحافلة من جاري. في الصيف خذ ماءً وقبعة.",
       ro: "Se ajunge cu autobuzul din Giarre. Vara, ia apă și o pălărie.",
+      ru: "Доедь на автобусе из Джарре. Летом возьми воду и шляпу.",
+      uk: "Доїдь автобусом із Джарре. Улітку візьми воду й капелюх.",
     },
   },
   {
@@ -224,6 +252,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "C'est un châtaignier très ancien, l'un des plus grands d'Europe. Il se trouve sur l'Etna, près de Sant'Alfio. S'asseoir sous ses branches aide à se détendre.",
       ar: "إنها شجرة كستناء قديمة جدًا، من أكبر الأشجار في أوروبا. تقع على إتنا قرب سانت ألفيو. الجلوس تحت أغصانها يريح النفس.",
       ro: "Este un castan foarte vechi, unul dintre cei mai mari din Europa. Se află pe Etna, lângă Sant'Alfio. Să stai sub crengile lui te ajută să te relaxezi.",
+      ru: "Это очень старый каштан, один из самых больших в Европе. Он растёт на Этне, рядом с Сант-Альфио. Посидеть под его ветвями помогает расслабиться.",
+      uk: "Це дуже старий каштан, один із найбільших у Європі. Він росте на Етні, поруч із Сант-Альфіо. Посидіти під його гілками допомагає розслабитися.",
     },
     practical: {
       it: "Serve l'auto. La strada è di montagna: porta una giacca anche d'estate.",
@@ -232,6 +262,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Il faut une voiture. C'est une route de montagne : prenez une veste, même en été.",
       ar: "تحتاج إلى سيارة. الطريق جبلي: خذ سترة حتى في الصيف.",
       ro: "Ai nevoie de mașină. Drumul este de munte: ia o jachetă, chiar și vara.",
+      ru: "Нужна машина. Это горная дорога: возьми куртку даже летом.",
+      uk: "Потрібна машина. Це гірська дорога: візьми куртку навіть улітку.",
     },
   },
   {
@@ -250,6 +282,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "C'est un sentier facile à travers les bois et d'anciennes coulées de lave. La promenade dure environ une heure. Idéal pour le sport en plein air.",
       ar: "إنه مسار سهل بين الغابات وتدفقات الحمم القديمة. المشي يستغرق نحو ساعة. مناسب لممارسة الرياضة في الهواء الطلق.",
       ro: "Este o potecă ușoară prin păduri și vechi curgeri de lavă. Plimbarea durează aproximativ o oră. Ideală pentru sport în aer liber.",
+      ru: "Это лёгкая тропа через леса и старые потоки лавы. Прогулка занимает около часа. Отлично подходит для спорта на свежем воздухе.",
+      uk: "Це легка стежка через ліси й старі потоки лави. Прогулянка триває близько години. Чудово підходить для спорту на свіжому повітрі.",
     },
     practical: {
       it: "Scarpe da trekking e acqua. Non andare da solo se c'è maltempo.",
@@ -258,6 +292,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
       fr: "Mettez des chaussures de randonnée et prenez de l'eau. N'y allez pas seul par mauvais temps.",
       ar: "ارتدِ حذاء المشي وخذ ماءً. لا تذهب وحدك في الطقس السيئ.",
       ro: "Poartă încălțăminte de drumeție și ia apă. Nu merge singur pe vreme rea.",
+      ru: "Надень походную обувь и возьми воду. Не ходи один в плохую погоду.",
+      uk: "Взуй туристичне взуття й візьми воду. Не ходи сам у погану погоду.",
     },
   },
   {
@@ -269,8 +305,8 @@ export const GUIDA_PLACES: GuidaPlace[] = [
     lng: 15.19,
     isExample: true,
     status: "bozza",
-    text: { it: "Bozza.", es: "Borrador.", en: "Draft.", fr: "Brouillon.", ar: "مسودة.", ro: "Ciornă." },
-    practical: { it: "—", es: "—", en: "—", fr: "—", ar: "—", ro: "—" },
+    text: { it: "Bozza.", es: "Borrador.", en: "Draft.", fr: "Brouillon.", ar: "مسودة.", ro: "Ciornă.", ru: "Черновик.", uk: "Чернетка." },
+    practical: { it: "—", es: "—", en: "—", fr: "—", ar: "—", ro: "—", ru: "—", uk: "—" },
   },
 ];
 

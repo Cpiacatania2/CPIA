@@ -61,7 +61,7 @@ export function localizeZone(
   spotlight: string,
   translations: Partial<Record<Locale, DatasetTr>>,
 ): LocalizedZone {
-  const locales: Locale[] = ["es", "en", "it", "fr", "ar", "ro"];
+  const locales: Locale[] = ["es", "en", "it", "fr", "ar", "ro", "ru", "uk"];
   const outContent = {} as Record<Locale, ExploreContent>;
   const outSpot = {} as Record<Locale, string>;
   for (const locale of locales) {

@@ -63,7 +63,7 @@ export function useUserPlaces() {
 }
 
 /** Los textos cargados no se traducen: se muestran igual en todos los idiomas. */
-const same = (s: string) => ({ it: s, es: s, en: s, fr: s, ar: s, ro: s });
+const same = (s: string) => ({ it: s, es: s, en: s, fr: s, ar: s, ro: s, ru: s, uk: s });
 
 export function toPlace(p: UserPlace): GuidaPlace {
   return {

@@ -12,6 +12,8 @@ const COPY: Record<Locale, { play: string; stop: string; label: string }> = {
   fr: { play: "Écouter", stop: "Arrêter", label: "Écouter la présentation (en italien)" },
   ar: { play: "استمع", stop: "إيقاف", label: "استمع إلى التقديم (بالإيطالية)" },
   ro: { play: "Ascultă", stop: "Oprește", label: "Ascultă prezentarea (în italiană)" },
+  ru: { play: "Слушать", stop: "Стоп", label: "Послушать презентацию (на итальянском)" },
+  uk: { play: "Слухати", stop: "Стоп", label: "Послухати презентацію (італійською)" },
 };
 
 /** Parlante junto al logo: reproduce el audio de presentación. El archivo se carga recién al tocar. */
